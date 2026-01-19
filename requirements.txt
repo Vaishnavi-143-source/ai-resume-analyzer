@@ -1,0 +1,5 @@
+flask
+PyPDF2
+groq
+python-dotenv
+reportlab

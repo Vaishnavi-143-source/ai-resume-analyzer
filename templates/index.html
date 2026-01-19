@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer & Builder</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Resume Analyzer & Builder</h1>
+    <p class="subtitle">Analyze, fix, and generate a job-ready resume</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Choose Mode</label>
+        <select name="mode" required>
+            <option value="">Select</option>
+            <option value="internship">Internship (Student / Fresher)</option>
+            <option value="job">Job (Professional)</option>
+        </select>
+
+        <label>Upload Resume (PDF)</label>
+        <input type="file" name="resume" required>
+
+        <label>Job / Internship Description</label>
+        <textarea name="job_description" rows="6" required></textarea>
+
+        <button type="submit">Analyze & Improve</button>
+
+        <div id="loading" class="loading hidden">
+            Improving your resume… ⏳
+        </div>
+    </form>
+
+    {% if result %}
+    <div class="result">
+
+        {% if result.error %}
+            <p class="error">{{ result.error }}</p>
+        {% else %}
+
+        <div class="score-box">
+            <h2>Match Score</h2>
+            <div class="score">{{ result.score }}%</div>
+        </div>
+
+        <h3>Issues Found</h3>
+        <ul>
+            {% for issue in result.issues %}
+            <li>{{ issue }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Improvements Made</h3>
+        <ul>
+            {% for imp in result.improvements %}
+            <li>{{ imp }}</li>
+            {% endfor %}
+        </ul>
+
+       <h3>Improved Resume</h3>
+<pre class="resume-box">{{ result.resume }}</pre>
+
+<form method="POST" action="/download">
+    <input type="hidden" name="resume_text" value="{{ result.resume }}">
+
+    <label>Select Resume Template</label>
+    <select name="template" required>
+        <option value="classic">Classic ATS</option>
+        <option value="modern">Modern Professional</option>
+    </select>
+
+    <button type="submit">Download Resume PDF</button>
+</form>
+
+
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
